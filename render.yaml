@@ -1,0 +1,33 @@
+# Blueprint de Render: crea API + Front con un solo "New > Blueprint"
+services:
+  # Backend (Web Service, plan free)
+  - type: web
+    name: starter-api
+    runtime: node
+    plan: free
+    rootDir: api
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: CORS_ORIGIN
+        sync: false   # pega aquí la URL del front (ej. https://starter-web.onrender.com)
+
+  # Frontend (Static Site, gratis)
+  - type: web
+    name: starter-web
+    runtime: static
+    rootDir: web
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: VITE_API_URL
+        sync: false   # pega aquí la URL de la API (ej. https://starter-api.onrender.com)
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

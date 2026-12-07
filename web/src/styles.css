@@ -1,0 +1,57 @@
+:root {
+  --bg: #f6f7f4;
+  --surface: #ffffff;
+  --text: #1c2321;
+  --muted: #5d6a66;
+  --line: #d9dfdb;
+  --accent: #1f6f5c;
+  --accent-text: #ffffff;
+  --danger: #b3261e;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131816;
+    --surface: #1b2220;
+    --text: #e8eeeb;
+    --muted: #9aa8a3;
+    --line: #2d3835;
+    --accent: #4fb89d;
+    --accent-text: #0e1513;
+    --danger: #f2877f;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 36rem; margin: 0 auto; padding: 3rem 1.25rem; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+h1 { margin: 0 0 1.5rem; font-size: 1.75rem; }
+.status { margin: 0; font-size: .875rem; color: var(--muted); }
+.status::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: .4rem; background: var(--muted); }
+.status.ok::before { background: var(--accent); }
+.status.error::before { background: var(--danger); }
+form { display: flex; gap: .5rem; margin-bottom: 1.25rem; }
+input[type="text"], form input {
+  flex: 1; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: inherit; font: inherit;
+}
+button {
+  padding: .6rem 1rem; border: 0; border-radius: 6px; cursor: pointer;
+  background: var(--accent); color: var(--accent-text); font: inherit; font-weight: 600;
+}
+button.ghost { background: transparent; color: var(--muted); font-weight: 400; padding: .3rem .5rem; }
+button.ghost:hover { color: var(--danger); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+li { display: flex; justify-content: space-between; align-items: center; padding: .65rem .9rem; }
+li + li { border-top: 1px solid var(--line); }
+li label { display: flex; align-items: center; gap: .65rem; cursor: pointer; flex: 1; }
+li.done span { text-decoration: line-through; color: var(--muted); }
+.empty { color: var(--muted); }
+.error { color: var(--danger); }
